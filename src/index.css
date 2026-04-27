@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  ::selection {
+    background: rgba(74, 144, 226, 0.3);
+    color: white;
+  }
+
+  h1, h2, h3, h4 {
+    font-feature-settings: 'ss01', 'cv09';
+  }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift1 {
+  0%   { transform: translate(-50%, -50%) scale(1); }
+  50%  { transform: translate(-46%, -54%) scale(1.08); }
+  100% { transform: translate(-54%, -46%) scale(0.95); }
+}
+
+@keyframes drift2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(30px, -20px) scale(1.05); }
+  100% { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+@keyframes drift3 {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(-25px, 20px); }
+  100% { transform: translate(15px, -15px); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+@keyframes drawLine {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+  transform: translateX(-100%);
+}
+
+.shimmer-btn:hover::before {
+  animation: shimmer 0.55s ease forwards;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #4a90e2 0%, #8ab8f0 50%, #b0b0b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 32px rgba(74, 144, 226, 0.09);
+}
+
+.input-focus:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+  outline: none;
+}
+
+.draw-line {
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.draw-line.visible {
+  animation: drawLine 1.2s ease forwards;
+}
